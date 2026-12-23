@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RVD Guitars Banner</title>
+  <style>
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #0d0d0d;
+    }
+
+    #animation_container,
+    #canvas,
+    #dom_overlay_container {
+      position: relative;
+      width: 100% !important;
+      height: 100% !important;
+      display: block;
+    }
+
+    #dom_overlay_container {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+  </style>
+  <script src="https://code.createjs.com/1.0.0/createjs.min.js"></script>
+  <script src="rvd_guitars_banner_new.js"></script>
+  <script>
+    var canvas, stage, exportRoot, anim_container, dom_overlay_container, fnStartAnimation;
+
+    function init() {
+      canvas = document.getElementById("canvas");
+      anim_container = document.getElementById("animation_container");
+      dom_overlay_container = document.getElementById("dom_overlay_container");
+
+      if (typeof createjs === "undefined" || typeof AdobeAn === "undefined") {
+        console.error("CreateJS o AdobeAn runtime hindi na-load.");
+        return;
+      }
+
+      var comp = AdobeAn.getComposition("RVD_GUITARS_BANNER");
+      if (!comp && AdobeAn.compositions) {
+        var ids = Object.keys(AdobeAn.compositions);
+        if (ids.length > 0) {
+          comp = AdobeAn.getComposition(ids[0]);
+        }
+      }
+      if (!comp) {
+        console.error("Walang nahanap na Adobe Animate composition.");
+        return;
+      }
+
+      var lib = comp.getLibrary();
+      var loader = new createjs.LoadQueue(false);
+      loader.addEventListener("fileload", function (evt) {
+        handleFileLoad(evt, comp);
+      });
+      loader.addEventListener("complete", function (evt) {
+        handleComplete(evt, comp);
+      });
+
+      lib.properties.manifest = (lib.properties.manifest || []).map(function (item) {
+        if (item.src && !/^https?:\/\//i.test(item.src) && !item.src.startsWith("images/")) {
+          item.src = "images/" + item.src;
+        }
+        return item;
+      });
+
+      if (lib.properties.manifest.length > 0) {
+        loader.loadManifest(lib.properties.manifest);
+      } else {
+        handleComplete({ target: loader }, comp);
+      }
+    }
+
+    function handleFileLoad(evt, comp) {
+      var images = comp.getImages();
+      if (evt && evt.item && evt.item.type === "image") {
+        images[evt.item.id] = evt.result;
+      }
+    }
+
+    function handleComplete(evt, comp) {
+      var lib = comp.getLibrary();
+      var ss = comp.getSpriteSheet();
+      var queue = evt.target;
+      var ssMetadata =
+        (typeof comp.getMetadata === "function" && comp.getMetadata()) ||
+        (lib.properties && lib.properties.ssMetadata) ||
+        lib.ssMetadata ||
+        [];
+
+      for (var i = 0; i < ssMetadata.length; i++) {
+        var meta = ssMetadata[i];
+        var spriteResult =
+          (queue && queue.getResult && queue.getResult(meta.name)) ||
+          (comp.getImages && comp.getImages()[meta.name]);
+        if (spriteResult) {
+          ss[meta.name] = new createjs.SpriteSheet({
+            images: [spriteResult],
+            frames: meta.frames
+          });
+        }
+      }
+
+      var libId = lib.properties && lib.properties.id;
+      var RootClass =
+        lib.rvd_guitars_banner_new ||
+        (libId && lib[libId]) ||
+        lib[Object.keys(lib).find(function (key) {
+          return typeof lib[key] === "function" && key !== "Stage";
+        })];
+
+      if (!RootClass) {
+        console.error("Hindi mahanap ang root timeline class sa lib.", Object.keys(lib));
+        return;
+      }
+
+      exportRoot = new RootClass();
+      stage = new lib.Stage(canvas);
+      stage.enableMouseOver();
+
+      fnStartAnimation = function () {
+        stage.addChild(exportRoot);
+        createjs.Ticker.framerate = (lib.properties && lib.properties.fps) || 30;
+        createjs.Ticker.addEventListener("tick", stage);
+      };
+
+      AdobeAn.makeResponsive(false, "both", false, 1, [canvas, anim_container, dom_overlay_container]);
+      AdobeAn.compositionLoaded(libId);
+      fnStartAnimation();
+    }
+  </script>
+</head>
+<body onload="init();">
+  <div id="animation_container">
+    <canvas id="canvas" width="1997" height="1123"></canvas>
+    <div id="dom_overlay_container"></div>
+  </div>
+</body>
+</html>
