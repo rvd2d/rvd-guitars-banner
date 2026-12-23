@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us — RVD Guitars</title>
+  <style>
+    :root {
+      --bg: #0f0f12;
+      --card: #18181f;
+      --text: #f5f5f7;
+      --muted: #b5b5c3;
+      --accent: #e0a96d;
+      --border: rgba(255, 255, 255, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: radial-gradient(circle at top, #1f1b24, var(--bg));
+      color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    }
+    .card {
+      width: 100%;
+      max-width: 560px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid rgba(224, 169, 109, 0.4);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+    }
+    p {
+      margin: 0 0 20px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .info {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .item {
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+    }
+    .label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover { text-decoration: underline; }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 14px;
+      background: var(--accent);
+      color: #14110f;
+    }
+    .btn.secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <span class="badge">Contact Us</span>
+    <h1>RVD Guitars</h1>
+    <p>
+      Interested in our acoustic guitar lineup, custom orders, or inquiries? Reach out through the details below.
+    </p>
+
+    <div class="info">
+      <div class="item">
+        <span class="label">Email</span>
+        <a href="mailto:hello@rvdguitars.example">hello@rvdguitars.example</a>
+      </div>
+      <div class="item">
+        <span class="label">Showroom Hours</span>
+        <span>Monday – Saturday, 9:00 AM – 6:00 PM</span>
+      </div>
+      <div class="item">
+        <span class="label">Location</span>
+        <span>Manila, Philippines</span>
+      </div>
+      <div class="item">
+        <span class="label">Project Repository</span>
+        <a href="https://github.com/rvd2d/rvd-guitars-banner" target="_blank" rel="noopener">
+          github.com/rvd2d/rvd-guitars-banner
+        </a>
+      </div>
+    </div>
+
+    <div class="actions">
+      <a class="btn" href="./">Back to Landing Page</a>
+      <a class="btn secondary" href="mailto:hello@rvdguitars.example">Send Email</a>
+    </div>
+  </main>
+</body>
+</html>
