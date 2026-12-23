@@ -521,7 +521,7 @@ if (reversed == null) { reversed = false; }
 		  if (btn) {
 		    btn.cursor = "pointer";
 		    btn.on("click", function () {
-		      window.open("https://github.com/your-user/...", "_blank");
+		      window.open("https://rvd2d.github.io/rvd-guitars-banner/", "_blank");
 		    });
 		  }
 		}
